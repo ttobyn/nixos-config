@@ -18,8 +18,6 @@ in
 {
   services.displayManager.ly.enable = true;
 
-  # Hyprland's module used to auto-enable xdg.portal, which Flatpak
-  # asserts on — keep portals explicitly for file choosers et al.
   xdg.portal = {
     enable = true;
     extraPortals = myPkgs.portals;

@@ -62,10 +62,21 @@ in
 
   nix.optimise.automatic = true;
 
+  systemd.services.nix-gc.serviceConfig = {
+    Nice = 19;
+    IOSchedulingClass = "idle";
+  };
+  systemd.services.nix-optimise.serviceConfig = {
+    Nice = 19;
+    IOSchedulingClass = "idle";
+  };
+
   systemd.services.flatpak-update = {
     description = "Update Flatpak applications";
     serviceConfig = {
       Type = "oneshot";
+      Nice = 19;
+      IOSchedulingClass = "idle";
       ExecStart = "${pkgs.flatpak}/bin/flatpak update -y --noninteractive";
     };
   };

@@ -30,7 +30,6 @@
       url = "github:Daaboulex/proton-cachyos-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # do NOT add inputs.nixpkgs.follows here — patches are pinned to a specific nixpkgs rev
   };
   outputs = { nixpkgs, home-manager, helium-flake, spicetify-nix, agenix, bedrock-on-linux, nix-cachyos-kernel, proton-cachyos, ... }:
   let

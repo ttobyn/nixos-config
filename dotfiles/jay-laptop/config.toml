@@ -23,10 +23,6 @@ show-titles = false
 
 idle.minutes = 120
 
-# NOTE: laptop variant — see hosts/laptop/default.nix. One internal display.
-# jay picks the panel's preferred mode by default (native res, highest refresh
-# = 144Hz on a 144Hz panel). If it doesn't, set e.g.:
-# mode = { width = 1920, height = 1080, refresh-rate = 144.0 }
 [[outputs]]
 name = "internal"
 enabled = true
@@ -50,8 +46,6 @@ on-graphics-initialized = [
 
 { type = "exec", exec = "qpwgraph --minimized" },
 
-{ type = "exec", exec = "/home/tobyn/.local/bin/link-minecraft-obs.sh" },
-
 { type = "exec", exec = ["bash", "-c", "pkill keymapper; sleep 0.5; keymapper -u"] },
 
 { type = "exec", exec = "wl-gammarelay-rs" },
@@ -73,9 +67,6 @@ match.name = "Endgame Gear Endgame Gear OP1 8k Gaming Mouse"
 
 accel-profile = "Flat"
 accel-speed = -0.93
-
-# NOTE: the [[outputs]] and [[drm-devices]] blocks live at the top of this file
-# (laptop: single internal display, no nvidia device).
 
 [theme]
 container-borders = "full"
@@ -167,10 +158,6 @@ XF86AudioNext = { type = "exec", exec = ["playerctl", "next"] }
 logo-shift-e = { type = "exec", exec = "/home/tobyn/.local/bin/toggle-easyeffects" }
 
 ##Capabilities: Jay grants screencopy/data-control only via verbatim /proc/pid/exe paths
-# NOTE: store hashes below are desktop-specific. After first `nixos-rebuild`
-# on the laptop, find the real paths with:
-#   ls -d /nix/store/*grim-*/bin/grim /nix/store/*wl-clipboard-*/bin/wl-{copy,paste}
-# and update the match.exe lines accordingly.
 #[[clients]]
 #name = "grim-screencopy"
 #match.exe = "/nix/store/j46b9y2gj3dyw2mma1hl2wcbz3b6llws-grim-1.5.0/bin/grim"

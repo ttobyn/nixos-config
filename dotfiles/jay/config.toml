@@ -42,8 +42,6 @@ on-graphics-initialized = [
 
 { type = "exec", exec = "qpwgraph --minimized" },
 
-{ type = "exec", exec = "/home/tobyn/.local/bin/link-minecraft-obs.sh" },
-
 { type = "exec", exec = ["bash", "-c", "pkill keymapper; sleep 0.5; keymapper -u"] },
 
 { type = "exec", exec = "wl-gammarelay-rs" },
@@ -71,7 +69,7 @@ name = "nvidia"
 match.pci-vendor = 0x10de
 match.pci-model = 0x2489
 gfx-api = "Vulkan"
-flip-margin-ms = 1.0
+flip-margin-ms = 0.0
 
 [[outputs]]
 name = "left"
@@ -181,6 +179,7 @@ XF86AudioNext = { type = "exec", exec = ["playerctl", "next"] }
 
 #EasyEffects Toggle
 logo-shift-e = { type = "exec", exec = "/home/tobyn/.local/bin/toggle-easyeffects" }
+logo-shift-o = { type = "exec", exec = { shell = "test -x ~/.local/bin/link-minecraft-obs.sh && ~/.local/bin/link-minecraft-obs.sh", privileged = true } }
 
 ##Capabilities: Jay grants screencopy/data-control only via verbatim /proc/pid/exe paths
 [[clients]]

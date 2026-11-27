@@ -3,7 +3,6 @@
 let
   dnsServers = [ "162.252.172.57" "149.154.159.92" ];
 
-  # key = wg-quick interface name; endpoint/publicKey come from Surfshark's config generator
   regions = {
     surfshark-uk = {
       endpoint = "uk-lon";

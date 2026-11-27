@@ -10,8 +10,13 @@
     ../../modules/system/media.nix
     ../../modules/system/apps.nix
     ../../modules/system/vpn.nix
+    ../../Scripts/cs2-picker.nix
   ];
 
-  # cachyos gaming kernel (needs the nix-cachyos-kernel overlay from flake.nix)
-  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+  services.cs2-picker = {
+    enable = true;
+    regions = [ "lhr" "dlhr" "par" "ams" "fra" "dfra" ];
+  };
+  
+  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lts;
 }

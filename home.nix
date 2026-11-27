@@ -90,18 +90,16 @@ in
     syntaxHighlighting.enable = true;
     shellAliases = {
       rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#nixos --show-trace -L";
-      update = "cd /etc/nixos && sudo nix flake update && sudo nixos-rebuild switch --flake";
+      update = "cd /etc/nixos && sudo nix flake update && sudo nixos-rebuild switch --flake /etc/nixos#nixos --show-trace -L";
       rbt = "systemctl soft-reboot";
       vpn-uk = "sudo systemctl start wg-quick-surfshark-uk";
       vpn-nl = "sudo systemctl start wg-quick-surfshark-nl";
       vpn-us = "sudo systemctl start wg-quick-surfshark-us";
       vpn-off = "sudo systemctl stop wg-quick-surfshark-uk wg-quick-surfshark-nl wg-quick-surfshark-us";
       ssh-pi = "TERM=xterm-256color ssh root@192.168.1.29";
+      serverselect = "nix-shell -p python3 nftables --run /home/tobyn/Scripts/serversel/serversel.py";
     };
     initContent = ''
-      # cached compinit: full scan walks the whole nix store (~700ms),
-      # -C reuses the dump (~10ms). Regenerate manually with:
-      #   compinit -d ~/.zcompdump
       autoload -U compinit && compinit -C -d ~/.zcompdump
 
       fastfetch
