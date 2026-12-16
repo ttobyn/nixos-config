@@ -141,4 +141,16 @@ in
   home.file.".config/easyeffects".source = ./dotfiles/easyeffects;
   home.file.".config/swappy".source = ./dotfiles/swappy; 
   home.file.".config/i3status-rust".source = ./dotfiles/i3status-rust;
+
+  # LibreWolf !bangs (~/bangs-librewolf): script + data + chrome.manifest
+  # into the default profile. Bootstrap lives in packages.nix
+  # (librewolfWithBangs). To update: rebuild in ~/bangs-librewolf, copy
+  # dist/* here, commit, rebuild. NOTE: profile suffix is per-install —
+  # a brand-new profile needs these paths adjusted (or ./install.sh).
+  home.file.".config/librewolf/librewolf/z0c6tct9.default/chrome/JS/bangs.uc.js".source =
+    ./pkgs/librewolf-bangs/bangs.uc.js;
+  home.file.".config/librewolf/librewolf/z0c6tct9.default/chrome/bangs.json".source =
+    ./pkgs/librewolf-bangs/bangs.json;
+  home.file.".config/librewolf/librewolf/z0c6tct9.default/chrome/utils/chrome.manifest".text =
+    "content userscripts ../JS/\n";
 }
