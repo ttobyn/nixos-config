@@ -142,13 +142,7 @@ in
   home.file.".config/swappy".source = ./dotfiles/swappy; 
   home.file.".config/i3status-rust".source = ./dotfiles/i3status-rust;
 
-  # Firefox !bangs (gecko-search-shortcuts, flake input in flake.nix):
-  # bootstrap is baked into firefoxWithSearchShortcuts (packages.nix);
-  # this module installs bangs.uc.js/bangs.json/chrome.manifest into the
-  # profile. To update: pull/rebuild in ~/gecko-search-shortcuts, rebuild.
-  programs.gecko-search-shortcuts = {
-    enable = true;
-    browser = "firefox";
-    profiles = [ "7hnuyyed.default" ];
-  };
+  # Firefox !bangs: handled system-wide by
+  # programs.gecko-search-shortcuts.enable in flake.nix (wrapped Firefox +
+  # profile files auto-discovered at activation).
 }

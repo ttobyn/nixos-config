@@ -43,7 +43,7 @@ with pkgs; {
     eggmouse
     osu-collect
     grimoire-deadlock
-    firefoxWithSearchShortcuts
+    # firefox comes from programs.gecko-search-shortcuts (flake.nix)
   ];
 
   ##gaming

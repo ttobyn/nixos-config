@@ -46,6 +46,10 @@
         helium-flake.nixosModules.default
         agenix.nixosModules.default
         home-manager.nixosModules.home-manager
+        gecko-search-shortcuts.nixosModules.default
+        {
+          programs.gecko-search-shortcuts.enable = true;
+        }
         {
           nixpkgs.overlays = [ nix-cachyos-kernel.overlays.pinned ];
         }
@@ -58,20 +62,12 @@
           nixpkgs.overlays = [ proton-cachyos.overlays.default ];
         }
         {
-          nixpkgs.overlays = [ gecko-search-shortcuts.overlays.default ];
-        }
-        {
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
             backupFileExtension = "backup";
             extraSpecialArgs = { inherit spicetify-nix; };
-            users.tobyn = {
-              imports = [
-                gecko-search-shortcuts.homeManagerModules.default
-                ./home.nix
-              ];
-            };
+            users.tobyn = import ./home.nix;
           };
         }
       ];
@@ -84,8 +80,9 @@
         helium-flake.nixosModules.default
         agenix.nixosModules.default
         home-manager.nixosModules.home-manager
+        gecko-search-shortcuts.nixosModules.default
         {
-          nixpkgs.overlays = [ gecko-search-shortcuts.overlays.default ];
+          programs.gecko-search-shortcuts.enable = true;
         }
         {
           home-manager = {
@@ -93,12 +90,7 @@
             useUserPackages = true;
             backupFileExtension = "backup";
             extraSpecialArgs = { inherit spicetify-nix; };
-            users.tobyn = {
-              imports = [
-                gecko-search-shortcuts.homeManagerModules.default
-                ./home.nix
-              ];
-            };
+            users.tobyn = import ./home.nix;
           };
         }
       ];
