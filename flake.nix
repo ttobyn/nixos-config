@@ -30,8 +30,12 @@
       url = "github:Daaboulex/proton-cachyos-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    gecko-search-shortcuts = {
+      url = "github:ttobyn/gecko-search-shortcuts";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
-  outputs = { nixpkgs, home-manager, helium-flake, spicetify-nix, agenix, bedrock-on-linux, nix-cachyos-kernel, proton-cachyos, ... }:
+  outputs = { nixpkgs, home-manager, helium-flake, spicetify-nix, agenix, bedrock-on-linux, nix-cachyos-kernel, proton-cachyos, gecko-search-shortcuts, ... }:
   let
     system = "x86_64-linux";
   in {
@@ -54,12 +58,20 @@
           nixpkgs.overlays = [ proton-cachyos.overlays.default ];
         }
         {
+          nixpkgs.overlays = [ gecko-search-shortcuts.overlays.default ];
+        }
+        {
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
             backupFileExtension = "backup";
             extraSpecialArgs = { inherit spicetify-nix; };
-            users.tobyn = import ./home.nix;
+            users.tobyn = {
+              imports = [
+                gecko-search-shortcuts.homeManagerModules.default
+                ./home.nix
+              ];
+            };
           };
         }
       ];
@@ -73,12 +85,20 @@
         agenix.nixosModules.default
         home-manager.nixosModules.home-manager
         {
+          nixpkgs.overlays = [ gecko-search-shortcuts.overlays.default ];
+        }
+        {
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
             backupFileExtension = "backup";
             extraSpecialArgs = { inherit spicetify-nix; };
-            users.tobyn = import ./home.nix;
+            users.tobyn = {
+              imports = [
+                gecko-search-shortcuts.homeManagerModules.default
+                ./home.nix
+              ];
+            };
           };
         }
       ];
