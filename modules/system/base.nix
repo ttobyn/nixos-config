@@ -13,6 +13,16 @@ in
 
   networking.hostName = lib.mkDefault "nixos";
   networking.networkmanager.enable = true;
+  # Explicit (already the NixOS default) so it can't be silently flipped by a default change.
+  networking.firewall.enable = true;
+
+  # Cap journal growth so logs can't fill the disk.
+  services.journald.settings.Journal = {
+    SystemMaxUse = "50M";
+    SystemMaxFiles = 5;
+    RateLimitBurst = 500;
+    RateLimitIntervalSec = "30s";
+  };
 
   programs.dconf.enable = true;
 

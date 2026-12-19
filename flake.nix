@@ -38,68 +38,50 @@
   outputs = { nixpkgs, home-manager, helium-flake, spicetify-nix, agenix, bedrock-on-linux, nix-cachyos-kernel, proton-cachyos, gecko-search-shortcuts, ... }:
   let
     system = "x86_64-linux";
-  in {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      inherit system;
-      modules = [
-        ./hosts/nixos/default.nix
-        helium-flake.nixosModules.default
-        agenix.nixosModules.default
-        home-manager.nixosModules.home-manager
-        gecko-search-shortcuts.nixosModules.default
-        {
-          programs.gecko-search-shortcuts = {
-            enable = true;
-            theme = true;
-          };
-        }
-        {
-          nixpkgs.overlays = [ nix-cachyos-kernel.overlays.pinned ];
-        }
-        {
-          nixpkgs.overlays = [ (final: prev: {
-            bedrock-on-linux = bedrock-on-linux.packages.x86_64-linux.default;
-          }) ];
-        }
-        {
-          nixpkgs.overlays = [ proton-cachyos.overlays.default ];
-        }
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "backup";
-            extraSpecialArgs = { inherit spicetify-nix; };
-            users.tobyn = import ./home.nix;
-          };
-        }
-      ];
-    };
 
-    nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
+    # Modules shared by every host; host-specific modules are appended per host.
+    commonModules = [
+      helium-flake.nixosModules.default
+      agenix.nixosModules.default
+      home-manager.nixosModules.home-manager
+      gecko-search-shortcuts.nixosModules.default
+      {
+        programs.gecko-search-shortcuts = {
+          enable = true;
+          theme = true;
+        };
+      }
+      {
+        home-manager = {
+          useGlobalPkgs = true;
+          useUserPackages = true;
+          backupFileExtension = "backup";
+          extraSpecialArgs = { inherit spicetify-nix; };
+          users.tobyn = import ./home.nix;
+        };
+      }
+    ];
+
+    mkHost = hostModules: nixpkgs.lib.nixosSystem {
       inherit system;
-      modules = [
-        ./hosts/laptop/default.nix
-        helium-flake.nixosModules.default
-        agenix.nixosModules.default
-        home-manager.nixosModules.home-manager
-        gecko-search-shortcuts.nixosModules.default
-        {
-          programs.gecko-search-shortcuts = {
-            enable = true;
-            theme = true;
-          };
-        }
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "backup";
-            extraSpecialArgs = { inherit spicetify-nix; };
-            users.tobyn = import ./home.nix;
-          };
-        }
-      ];
+      modules = commonModules ++ hostModules;
     };
+  in {
+    nixosConfigurations.nixos = mkHost [
+      ./hosts/nixos/default.nix
+      {
+        nixpkgs.overlays = [
+          nix-cachyos-kernel.overlays.pinned
+          (final: prev: {
+            bedrock-on-linux = bedrock-on-linux.packages.x86_64-linux.default;
+          })
+          proton-cachyos.overlays.default
+        ];
+      }
+    ];
+
+    nixosConfigurations.laptop = mkHost [
+      ./hosts/laptop/default.nix
+    ];
   };
 }
