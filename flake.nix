@@ -48,7 +48,10 @@
         home-manager.nixosModules.home-manager
         gecko-search-shortcuts.nixosModules.default
         {
-          programs.gecko-search-shortcuts.enable = true;
+          programs.gecko-search-shortcuts = {
+            enable = true;
+            theme = true;
+          };
         }
         {
           nixpkgs.overlays = [ nix-cachyos-kernel.overlays.pinned ];
@@ -82,7 +85,10 @@
         home-manager.nixosModules.home-manager
         gecko-search-shortcuts.nixosModules.default
         {
-          programs.gecko-search-shortcuts.enable = true;
+          programs.gecko-search-shortcuts = {
+            enable = true;
+            theme = true;
+          };
         }
         {
           home-manager = {

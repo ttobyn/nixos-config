@@ -133,11 +133,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797641869,
-        "narHash": "sha256-AD9f9BIUPH9BMR0roq9FpZQTsXl/C8f/skJdgWIYcXM=",
+        "lastModified": 1797642216,
+        "narHash": "sha256-YF4VrMdqVq4s8+3wD/vuLpLO8CVecnhYyXajFjyOeXA=",
         "owner": "ttobyn",
         "repo": "gecko-search-shortcuts",
-        "rev": "192feefd5fba8eed8db1647f609cf56b6197a8e8",
+        "rev": "80355a1abdce590fb6c6a5e033a53df89a319c66",
         "type": "github"
       },
       "original": {
