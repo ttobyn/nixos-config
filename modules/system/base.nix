@@ -13,9 +13,14 @@ in
 
   networking.hostName = lib.mkDefault "nixos";
   networking.networkmanager.enable = true;
-  # Explicit (already the NixOS default) so it can't be silently flipped by a default change.
   networking.firewall.enable = true;
-
+  
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+  
   # Cap journal growth so logs can't fill the disk.
   services.journald.settings.Journal = {
     SystemMaxUse = "50M";
@@ -30,8 +35,8 @@ in
 
   time.timeZone = "Europe/London";
 
-  fileSystems."/mnt/arch" = {
-    device = "/dev/disk/by-uuid/d68ad949-dc7b-4abe-8336-2789cf2be479";
+  fileSystems."/mnt/ssd2" = {
+    device = "/dev/disk/by-uuid/1c3d9905-eb07-4ff2-8c87-6be7934848be";
     fsType = "ext4";
     options = [ "nofail" ];
   };
@@ -63,6 +68,20 @@ in
   };
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # CachyOS kernel binary cache (maintainer's Hydra builds): lets kernel
+  # bumps download prebuilt instead of compiling locally (~35 min + disk).
+  # Only helps once Hydra has built that exact version; the kernel input is
+  # currently pinned to 6.18.68 in flake.nix. cache.nixos.org listed first
+  # explicitly because setting substituters replaces the default list.
+  nix.settings.substituters = [
+    "https://cache.nixos.org"
+    "https://cache.lantian.pub/lantian"
+  ];
+  nix.settings.trusted-public-keys = [
+    "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+  ];
 
   nix.gc = {
     automatic = true;

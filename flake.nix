@@ -23,19 +23,25 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-cachyos-kernel = {
-      url = "github:xddxdd/nix-cachyos-kernel/release";
+      # Pinned to 6.18.68 (already built in the store) so kernel bumps don't
+      # trigger a ~35 min local compile. Everything else still updates.
+      # To move to a newer kernel later: check the lantian binary cache
+      # (configured in modules/system/base.nix) has it, then remove the rev.
+      url = "github:xddxdd/nix-cachyos-kernel/2257cdc2ae2709a6eb4f4c1cb00519b80ee6a8b6";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     proton-cachyos = {
       url = "github:Daaboulex/proton-cachyos-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    gecko-search-shortcuts = {
-      url = "github:ttobyn/gecko-search-shortcuts";
+    better-firefox-bar = {
+      # Local checkout: edits to ~/better-firefox-bar go live on the
+      # next rebuild switch; no push + lock bump needed to test them.
+      url = "path:/home/tobyn/better-firefox-bar";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = { nixpkgs, home-manager, helium-flake, spicetify-nix, agenix, bedrock-on-linux, nix-cachyos-kernel, proton-cachyos, gecko-search-shortcuts, ... }:
+  outputs = { nixpkgs, home-manager, helium-flake, spicetify-nix, agenix, bedrock-on-linux, nix-cachyos-kernel, proton-cachyos, better-firefox-bar, ... }:
   let
     system = "x86_64-linux";
 
@@ -44,11 +50,13 @@
       helium-flake.nixosModules.default
       agenix.nixosModules.default
       home-manager.nixosModules.home-manager
-      gecko-search-shortcuts.nixosModules.default
+      better-firefox-bar.nixosModules.default
       {
-        programs.gecko-search-shortcuts = {
+        programs.better-firefox-bar = {
           enable = true;
-          theme = true;
+          # CSS theme is managed from dotfiles/firefox (see home.nix),
+          # not from the better-firefox-bar theme, to avoid two owners.
+          theme = false;
         };
       }
       {
